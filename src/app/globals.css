@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0a0d14;
+  --foreground: #e8eaf0;
+  --card: #111827;
+  --card-border: #1f2937;
+  --accent-green: #00d4aa;
+  --accent-red: #ff4d6d;
+  --accent-gold: #f5a623;
+  --accent-blue: #3b82f6;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-border: var(--card-border);
+  --color-accent-green: var(--accent-green);
+  --color-accent-red: var(--accent-red);
+  --color-accent-gold: var(--accent-gold);
+  --color-accent-blue: var(--accent-blue);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Inter', Arial, Helvetica, sans-serif;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #111827;
+}
+::-webkit-scrollbar-thumb {
+  background: #374151;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4b5563;
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #00d4aa, #f5a623);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Card hover effects */
+.market-card {
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.market-card:hover {
+  transform: translateY(-2px);
+  border-color: #374151;
+  box-shadow: 0 8px 32px rgba(0, 212, 170, 0.08);
+}
+
+/* Progress bar animation */
+.progress-bar {
+  transition: width 0.5s ease;
+}
+
+/* Pulse animation for live indicators */
+@keyframes pulse-green {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.pulse-live {
+  animation: pulse-green 2s infinite;
+}
+
+/* Number counter animation */
+@keyframes count-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.count-animate {
+  animation: count-up 0.5s ease forwards;
+}
+
+/* Mobile money button styles */
+.mpesa-btn { background: linear-gradient(135deg, #4caf50, #2e7d32); }
+.mtn-btn { background: linear-gradient(135deg, #ffcc00, #e6b800); color: #111; }
+.opay-btn { background: linear-gradient(135deg, #06c167, #04a053); }
+
+/* Tab active indicator */
+.tab-active {
+  background: linear-gradient(135deg, #00d4aa20, #f5a62320);
+  border-bottom: 2px solid #00d4aa;
+}
+
+/* Kente pattern accent (African textile inspiration) */
+.kente-border {
+  border-image: linear-gradient(90deg, #f5a623, #00d4aa, #ff4d6d, #f5a623) 1;
+}
