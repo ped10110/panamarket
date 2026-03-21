@@ -64,7 +64,19 @@ export default function SignupPage() {
 
   async function handleSubmit() {
     if (!validate()) return;
-    setStep('otp');
+    if (method === 'email') {
+      setLoading(true);
+      try {
+        await signup({ name: form.name, identifier: form.identifier, password: form.password, country: form.country, method });
+        router.push(`/auth/verify?email=${encodeURIComponent(form.identifier)}`);
+      } catch (err: unknown) {
+        setErrors({ identifier: err instanceof Error ? err.message : 'Signup failed. Please try again.' });
+      } finally {
+        setLoading(false);
+      }
+    } else {
+      setStep('otp');
+    }
   }
 
   async function handleOtp() {
@@ -346,9 +358,14 @@ export default function SignupPage() {
 
               <button
                 onClick={handleSubmit}
-                className="w-full py-3 bg-gradient-to-r from-[#00d4aa] to-[#00b896] text-black font-bold rounded-xl hover:opacity-90 transition-opacity text-sm"
+                disabled={loading}
+                className="w-full py-3 bg-gradient-to-r from-[#00d4aa] to-[#00b896] text-black font-bold rounded-xl hover:opacity-90 transition-opacity text-sm disabled:opacity-60 flex items-center justify-center gap-2"
               >
-                Continue — Verify {method === 'phone' ? 'Phone' : 'Email'}
+                {loading ? (
+                  <><div className="w-4 h-4 border-2 border-black/30 border-t-black rounded-full animate-spin" /> Creating account...</>
+                ) : (
+                  method === 'email' ? 'Create Account' : 'Continue — Verify Phone'
+                )}
               </button>
 
               <div className="flex items-center gap-1.5 justify-center text-xs text-gray-500">
