@@ -98,7 +98,7 @@ export default function KycGuard({ children, action = 'trade' }: KycGuardProps) 
         <div className="bg-gray-800/60 rounded-lg p-3 mb-4 space-y-2">
           <p className="text-xs font-semibold text-gray-300">What you'll need:</p>
           {[
-            'Government-issued ID (NIN, voter's card, passport, or driver's license)',
+            'Government-issued ID (NIN, voters card, passport, or drivers license)',
             'Your phone number',
             'Takes less than 2 minutes',
           ].map((item, i) => (

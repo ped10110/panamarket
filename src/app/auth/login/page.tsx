@@ -28,7 +28,11 @@ export default function LoginPage() {
     setLoading(true);
     setError('');
     try {
-      await login(identifier, password, method);
+      // Supabase auth uses email; phone users get a generated email
+      const email = method === 'email'
+        ? identifier
+        : `${identifier.replace(/\D/g, '')}@panamarket.phone`;
+      await login(email, password);
       router.push('/wallet');
     } catch {
       setError('Invalid credentials. Please try again.');

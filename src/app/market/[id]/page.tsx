@@ -74,6 +74,7 @@ export default function MarketPage() {
 
   async function handleBuy() {
     if (!user) { setTradeError('Please sign in to trade.'); return; }
+    if (!market) return;
     if (!amountNum || amountNum <= 0) return;
     if (amountNum < 1) { setTradeError('Minimum trade is $1.'); return; }
     if (amountNum > user.balance) { setTradeError(`Insufficient balance. You have $${user.balance.toFixed(2)}.`); return; }
