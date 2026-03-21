@@ -5,15 +5,17 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useState } from 'react';
 import {
   BarChart2, TrendingUp, PlusCircle, Wallet, Menu, X,
-  Bell, ChevronDown, LogOut, User, Shield
+  Bell, ChevronDown, LogOut, User, Shield, Trophy, Phone
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/context/AuthContext';
 
 const navLinks = [
   { href: '/markets', label: 'Markets', icon: BarChart2 },
+  { href: '/leaderboard', label: 'Leaderboard', icon: Trophy },
   { href: '/portfolio', label: 'Portfolio', icon: TrendingUp },
   { href: '/create', label: 'Create', icon: PlusCircle },
+  { href: '/ussd', label: '*384#', icon: Phone },
 ];
 
 export default function Navbar() {

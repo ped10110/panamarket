@@ -5,7 +5,7 @@ import Link from 'next/link';
 import {
   BarChart3, CheckCircle, Clock, XCircle, TrendingUp, Users,
   Globe2, MapPin, DollarSign, AlertTriangle, Shield, Star,
-  ArrowRight, RefreshCw, Eye, Plus
+  ArrowRight, RefreshCw, Eye, Plus, Zap
 } from 'lucide-react';
 import { markets, mockProposals, platformStats } from '@/lib/data';
 import { cn } from '@/lib/utils';
@@ -65,6 +65,13 @@ export default function AdminPage() {
                 {PENDING.length}
               </span>
             )}
+          </Link>
+          <Link
+            href="/admin/resolve"
+            className="flex items-center gap-2 px-4 py-2 bg-purple-500/10 border border-purple-500/30 text-purple-400 rounded-lg text-sm font-medium hover:bg-purple-500/20 transition-colors"
+          >
+            <Zap size={14} />
+            Resolve Markets
           </Link>
           <Link
             href="/create"
