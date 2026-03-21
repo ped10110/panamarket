@@ -140,10 +140,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       ? data.identifier
       : `${data.identifier.replace(/\D/g, '')}@panamarket.phone`;
 
+    const redirectUrl = typeof window !== 'undefined'
+      ? `${window.location.origin}/auth/callback`
+      : 'https://panamarket.vercel.app/auth/callback';
+
     const { data: authData, error } = await supabase.auth.signUp({
       email,
       password: data.password,
       options: {
+        emailRedirectTo: redirectUrl,
         data: {
           name: data.name,
           country: data.country,

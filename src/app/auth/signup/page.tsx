@@ -80,8 +80,11 @@ export default function SignupPage() {
         method,
       };
       await signup(data);
-      setStep('done');
-      setTimeout(() => router.push('/wallet'), 2000);
+      // Redirect to verify page — user must confirm email before trading
+      const email = method === 'email'
+        ? form.identifier
+        : `${form.identifier.replace(/\D/g, '')}@panamarket.phone`;
+      router.push(`/auth/verify?email=${encodeURIComponent(email)}`);
     } finally {
       setLoading(false);
     }

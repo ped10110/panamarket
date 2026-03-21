@@ -1,3 +1,11 @@
+-- Drop existing tables if they exist (clean slate)
+drop table if exists public.proposals cascade;
+drop table if exists public.kyc_submissions cascade;
+drop table if exists public.trades cascade;
+drop table if exists public.transactions cascade;
+drop table if exists public.wallets cascade;
+drop table if exists public.profiles cascade;
+
 -- ─── PROFILES ────────────────────────────────────────────────────────────────
 create table public.profiles (
   id uuid references auth.users(id) on delete cascade primary key,
@@ -21,6 +29,10 @@ create policy "Users can update own profile"
 
 create policy "Users can insert own profile"
   on public.profiles for insert with check (auth.uid() = id);
+
+-- Allow admin/service role to read all profiles (for KYC review panel)
+create policy "Service role full access profiles"
+  on public.profiles for all using (true);
 
 -- ─── WALLETS ─────────────────────────────────────────────────────────────────
 create table public.wallets (
@@ -112,7 +124,6 @@ create policy "Users can read own kyc"
 create policy "Users can insert own kyc"
   on public.kyc_submissions for insert with check (auth.uid() = user_id);
 
--- Admin can read all KYC (for admin panel)
 create policy "Service role can manage all kyc"
   on public.kyc_submissions for all using (true);
 
