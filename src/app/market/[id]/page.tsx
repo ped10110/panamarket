@@ -11,6 +11,7 @@ import { markets } from '@/lib/data';
 import { formatCurrency, formatDate, daysUntil, getLocalCurrencyAmount } from '@/lib/utils';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/context/AuthContext';
+import KycGuard from '@/components/ui/KycGuard';
 
 const CURRENCIES = [
   { code: 'NGN', symbol: '₦', flag: '🇳🇬' },
@@ -339,6 +340,7 @@ export default function MarketPage() {
 
         {/* Right: Trade Panel */}
         <div className="space-y-4">
+          <KycGuard action="trade">
           <div className="bg-[#111827] border border-gray-800 rounded-xl overflow-hidden sticky top-20">
 
             {/* YES / NO toggle */}
@@ -495,6 +497,8 @@ export default function MarketPage() {
               )}
             </div>
           </div>
+
+          </KycGuard>
 
           {/* Balance card */}
           {user && (

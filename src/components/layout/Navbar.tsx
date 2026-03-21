@@ -164,6 +164,11 @@ export default function Navbar() {
                         <Link href="/my-markets" onClick={() => setProfileOpen(false)} className="flex items-center gap-2 px-3 py-2 text-sm text-gray-300 hover:text-white hover:bg-gray-800 rounded-lg transition-colors">
                           <BarChart2 size={14} /> My Markets
                         </Link>
+                        {user.kycTier === 0 && (
+                          <Link href="/kyc" onClick={() => setProfileOpen(false)} className="flex items-center gap-2 px-3 py-2 text-sm text-[#f5a623] hover:bg-[#f5a623]/10 rounded-lg transition-colors">
+                            <Shield size={14} /> Verify Identity (KYC)
+                          </Link>
+                        )}
                         <Link href="/admin" onClick={() => setProfileOpen(false)} className="flex items-center gap-2 px-3 py-2 text-sm text-gray-300 hover:text-white hover:bg-gray-800 rounded-lg transition-colors">
                           <Shield size={14} /> Admin
                         </Link>
