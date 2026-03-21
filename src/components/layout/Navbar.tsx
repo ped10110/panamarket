@@ -159,8 +159,11 @@ export default function Navbar() {
                         <Link href="/portfolio" onClick={() => setProfileOpen(false)} className="flex items-center gap-2 px-3 py-2 text-sm text-gray-300 hover:text-white hover:bg-gray-800 rounded-lg transition-colors">
                           <TrendingUp size={14} /> Portfolio
                         </Link>
-                        <Link href="#" onClick={() => setProfileOpen(false)} className="flex items-center gap-2 px-3 py-2 text-sm text-gray-300 hover:text-white hover:bg-gray-800 rounded-lg transition-colors">
-                          <User size={14} /> Settings
+                        <Link href="/my-markets" onClick={() => setProfileOpen(false)} className="flex items-center gap-2 px-3 py-2 text-sm text-gray-300 hover:text-white hover:bg-gray-800 rounded-lg transition-colors">
+                          <BarChart2 size={14} /> My Markets
+                        </Link>
+                        <Link href="/admin" onClick={() => setProfileOpen(false)} className="flex items-center gap-2 px-3 py-2 text-sm text-gray-300 hover:text-white hover:bg-gray-800 rounded-lg transition-colors">
+                          <Shield size={14} /> Admin
                         </Link>
                         <div className="border-t border-gray-700 my-1" />
                         <button
